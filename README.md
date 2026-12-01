@@ -1,76 +1,82 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blyatiful1/blyatiful1/main/banner-dark.svg">
-  <img src="https://raw.githubusercontent.com/blyatiful1/blyatiful1/main/banner-light.svg" width="720" height="208" alt="Iwan Braun, agent infrastructure. I direct AI agents. They write the code. I hold it to a standard.">
+  <img src="https://raw.githubusercontent.com/blyatiful1/blyatiful1/main/banner-light.svg" width="720" height="208" alt="Iwan Braun, now directing Yatagarasu. AI agents write the code. I direct. I decide what stays. In the corner, a crow flies ahead and leaves a trail of lit dots.">
 </picture>
 
-I direct AI agents, and much of what they build is tooling for directing AI agents
-better. Almost none of the code in the repos below was written by me. That is the
-point of them, not a disclaimer.
+AI agents write the code here. I direct them: I pick the problem, write down what
+good means before a line exists, and throw out whatever misses it. That is not a
+confession. It is the method.
 
-## Written by AI, on purpose
+The machine proposes; a person decides. I work that way, and it turns out I build
+that way too.
 
-Essentially every commit that touches the code in the repos below was made with Claude
-Code, and the git history says so: Claude is named as author or co-author on nearly
-all of them. Clone any repo and read the log.
+## Yatagarasu
 
-What's mine is the part `git log` doesn't record: choosing the problem, writing the
-standard down before the model starts, and binning what doesn't meet it. These repos
-are where you'd check whether that's worth anything, because their gates either go
-green or they don't. So this profile isn't *look what I built*. It's *look what this
-produces when someone holds it to a standard*. Judge it on the artifacts.
+> *Something goes ahead of you in the dark.*
 
-## Agent infrastructure
+You are dead. The shop is open, the gold is there, and the game will not wait
+while you read.
 
-### [ultraweb](https://github.com/blyatiful1/ultraweb) · a design studio you can install
+**[Yatagarasu](https://yatagarasu.gg)** is a live item coach for League of
+Legends: a small, click-through card beside your item bar that keeps up all game
+and is updated every patch. It reads Riot's official game data and shows a few
+items to buy next, with what the shop charges. While you're dead, it plans. You
+click, and it already plans the next.
 
-A Claude Code plugin that builds production Next.js and Tailwind sites through a
-guided design session. Describe the site in a sentence, answer a few scoping
-questions (never about colours or fonts), pick from a handful of deliberately
-different mockups, and the pipeline builds, tests and ships the rest. By default it
-pauses at mockup approval, first-page review and final acceptance. When Vercel is
-connected, the first-page review and final acceptance come with a preview URL you can
-open on your own phone.
+**It suggests. You decide.** It does not click, type or buy for you. Take a
+suggestion or leave them all: the crow goes ahead either way.
 
-Nothing ships on the model's say-so. The gates run against a production build in a
-real browser: compile and typecheck, responsive screenshots, an adversarial design
-critique, accessibility, performance, an anti-slop sweep for purple AI gradients and
-"Empower your workflow" copy, and a hunt for placeholders and dead links. A failure
-never ships; a gate that could not run holds the release until you accept each
-named risk.
+The name is a great crow from legend, sent ahead to guide the way through the
+mountains. Ours goes ahead in your game.
 
-The `taste` skill is a written design constitution every other skill defers to. Every
-phase writes its decisions to `design/*.md`, so every decision is on record.
+A standard matters most where it does not flatter, so plainly:
 
-The showcase, **[ultraweb-site](https://github.com/blyatiful1/ultraweb-site)**, is
-what that pipeline produced from one prompt with no human touch-ups. The repo holds
-the source and the full paper trail, and the site is live at
-**[ultraweb-site.vercel.app](https://ultraweb-site.vercel.app)**. If anything had
-been fixed by hand, the history would show it.
+- From the game, only Riot's official game data. It never reads game memory,
+  injects anything or touches Vanguard, and it does not show hidden information.
+- AI agents write the app. What runs beside your game is something else: an
+  explainable item model, a sum of named reasons. Not a chatbot, not a language
+  model.
+- That model imitates players, so it reflects what they do, not what is proven
+  best. It has not been measured against the shop's recommendations, so I do
+  not claim it is better.
+- A fan project. Riot has not approved it, and Riot Games does not endorse or
+  sponsor it.
+- Free, with no ads. Closed beta, for Windows. It coaches on Summoner's Rift and
+  stays silent elsewhere.
 
-### [hardmode](https://github.com/blyatiful1/hardmode) · a discipline floor for Claude Code
+**Getting in.** Sign in at [yatagarasu.gg](https://yatagarasu.gg) with Google or
+an email code and press *Request access*. Requests are approved by hand. Then
+install the app and sign in there with the same account. The rest is on the
+site's [Plain facts](https://yatagarasu.gg/details) page.
 
-Long-horizon agent work fails in repeatable ways: declaring victory without running
-the check, wiping uncommitted work with `git reset --hard`, grinding the same failing
-command, losing the original request across a compaction, handing work to a "verifier"
-that can quietly edit it. Advice alone loses to momentum, so the load-bearing rules
-sit behind hooks that cannot be talked out of, and the checks that matter go to
-fresh-context agents that are read-only by hook enforcement, not by promise.
+The source is not public. What GitHub holds is its
+[release feed](https://github.com/blyatiful1/yatagarasu-releases).
 
-One of those hooks, the claim-audit gate, reads the transcript for evidence that a
-check ran and passed after the last edit. A per-session ledger records whether those
-hooks actually fired, so "the floor is armed" is measured rather than assumed.
-`python tools/demo.py` runs the shipped hooks against planted failure modes in a
-throwaway sandbox and asserts each one behaves; CI runs it on every push.
+## Also running
 
-## Also
+### [ultraweb](https://github.com/blyatiful1/ultraweb) · it builds, you sign off
 
-**[gtheme](https://github.com/blyatiful1/gtheme)** — a safe way to change how your
-GNOME desktop looks, for people new to Linux. Wallpaper, colours, icons, pointer,
-fonts, top bar and add-ons in one window, every switch explained in plain words.
-Everything is saved first, changes are all-or-nothing, Ctrl+Z undoes from anywhere,
-and a "before gtheme" snapshot is kept forever. Its whole-desktop presets, called
-Looks, are settings rather than code, so they cannot run programs. No account, no
-server, no telemetry.
+A design studio for Claude Code. A short scoping interview, mockups to choose
+between, then a production-grade Next.js site built through real review
+checkpoints, with preview URLs you check on your own phone. Its
+[showcase site](https://github.com/blyatiful1/ultraweb-site) was built by the
+pipeline it documents.
 
-**[NightCityMP](https://github.com/blyatiful1/NightCityMP)** — multiplayer for
-Cyberpunk 2077. Host and join like Minecraft. A continuation of CyberpunkMP.
+## Quieter lately
+
+**[hardmode](https://github.com/blyatiful1/hardmode)** · the agent says done, the
+floor checks. A deterministic discipline floor for Claude Code, shipped as a
+plugin: a claim-audit gate, a destructive-command guard, a loop alarm, compaction
+recovery and independent verification agents.
+
+**[gtheme](https://github.com/blyatiful1/gtheme)** · a GNOME desktop theme
+manager: download, apply, switch, author and restore full-desktop themes, each
+built from a palette.
+
+## Who decides
+
+In your game, you do. Behind this page, I do. The model suggests and the agents
+write; neither gets the last word.
+
+What is mine is the part no commit log shows: the problem, the standard, and
+everything thrown out for missing it. Judge it by what was kept.

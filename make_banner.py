@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the profile banner.
 
-Three directions are kept below; LIVE picks the one written to
+Several directions are kept below; LIVE picks the one written to
 banner-{light,dark}.svg. Swapping the banner is a one-word edit.
 
 Hard constraints, shared by every direction: system font stacks only (camo
@@ -11,7 +11,9 @@ under half its width: anything a reader must read is set large enough to
 survive that.
 
 The test for any future addition, here or in the README: does it let a
-visitor check something, or ask them to admire something?
+visitor check something, or ask them to admire something? The live banner
+allows itself an ornament, the crow, because it points: it goes ahead in
+the corner next to the name of the project the page leads with.
 """
 import pathlib
 import re
@@ -29,7 +31,7 @@ THEMES = {
 }
 
 PAD = 4
-REPOS = "ultraweb · hardmode · gtheme · NightCityMP"
+REPOS = "yatagarasu · ultraweb · hardmode · gtheme"
 
 HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         'viewBox="0 0 {w} {h}" role="img" aria-label="{aria}"><title>{aria}</title>'
@@ -123,10 +125,58 @@ def variant_d(c):
     return "".join(s) + "</svg>"
 
 
-VARIANTS = {"a-blueprint": variant_a, "c-label": variant_c, "d-type": variant_d}
+# ------------------------------------------------------------ E: goes ahead
+CROW = ("M -21 -1 C -17 -10 -8 -13 -1.5 -4 C -0.8 -5.6 0.8 -5.6 1.5 -4 "
+        "C 8 -13 17 -10 21 -1 C 15 -5.5 8 -3.5 3 3.5 "
+        "C 4.2 6.5 2.6 9.5 0 9.5 C -2.6 9.5 -4.2 6.5 -3 3.5 "
+        "C -8 -3.5 -15 -5.5 -21 -1 Z")
+
+
+def crow(c, cx, cy, scale=1.5, tilt=-9):
+    # Seen from behind, going ahead of the reader. One filled shape, so there
+    # is no detail to lose when the banner is scaled to a phone column.
+    return (f'<path d="{CROW}" transform="translate({cx} {cy}) rotate({tilt}) '
+            f'scale({scale})" fill="{c["accent"]}"/>')
+
+
+def trail(c, p0, p1, p2, n=8):
+    # Lit dots along the way it came: a quadratic curve, fading toward the reader.
+    out = []
+    for i in range(n):
+        t = i / (n - 1)
+        x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0]
+        y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{2.4 - 1.0 * t:.2f}" '
+                   f'fill="{c["accent"]}" opacity="{0.22 + 0.78 * t:.2f}"/>')
+    return "".join(out)
+
+
+def variant_e(c):
+    # Same size and type as D, so the README slot and the phone legibility hold.
+    # What changed: the page now leads with Yatagarasu, so the subline names it,
+    # the thesis is said in the words the page uses ("decide"), and a crow goes
+    # ahead in the corner the masthead leaves empty.
+    h = 208
+    aria = ("Iwan Braun, now directing Yatagarasu. AI agents write the code. I direct. "
+            "I decide what stays. In the corner, a crow flies ahead and leaves a trail "
+            "of lit dots.")
+    sub = f'NOW DIRECTING <tspan fill="{c["accent"]}">YATAGARASU</tspan>'
+    s = [HEAD.format(w=W, h=h, aria=aria, **c),
+         trail(c, (396, 92), (560, 95), (628, 58)),
+         crow(c, 666, 40),
+         masthead(c, sub=sub, y=60, size=46, sub_size=16, sub_gap=30), rule(c, 108),
+         f'<text x="{PAD}" y="148" font-family="{SANS}" font-size="27" fill="{c["ink"]}">'
+         f'AI agents write the code. <tspan fill="{c["muted"]}">I direct.</tspan></text>',
+         f'<text x="{PAD}" y="186" font-family="{SANS}" font-size="27" font-weight="700" '
+         f'fill="{c["accent"]}">I decide what stays.</text>']
+    return "".join(s) + "</svg>"
+
+
+VARIANTS = {"a-blueprint": variant_a, "c-label": variant_c, "d-type": variant_d,
+            "e-ahead": variant_e}
 
 # which direction is live on the profile
-LIVE = "d-type"
+LIVE = "e-ahead"
 
 
 def visible_text(root) -> str:
