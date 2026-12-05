@@ -13,11 +13,12 @@ only. The source is private; releases are in [yatagarasu-releases](https://githu
 
 <sub>A fan project. Riot Games does not endorse or sponsor it.</sub>
 
-## For Claude Code
+## burin
+
+My Claude Code plugins, one family with one mark.
 
 - **[xend](https://github.com/blyatiful1/xend)** · makes your usage go further: fewer turns, less re-reading, shorter output.
 - **[xcue](https://github.com/blyatiful1/xcue)** · tells a session where in your own notes the answer is, without pasting it in.
-- **[ultraweb](https://github.com/blyatiful1/ultraweb)** · a design studio: mockups to choose from, then a production Next.js site.
-- **[hardmode](https://github.com/blyatiful1/hardmode)** · a discipline floor: claim audits, a destructive-command guard, a loop alarm.
 
-Also: [gtheme](https://github.com/blyatiful1/gtheme), a GNOME desktop theme manager.
+Also: [ultraweb](https://github.com/blyatiful1/ultraweb), a design studio for Claude Code, and
+[gtheme](https://github.com/blyatiful1/gtheme), a GNOME desktop theme manager.
